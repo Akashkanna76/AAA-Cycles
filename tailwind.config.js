@@ -6,9 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+    
       fontFamily: {
-        marker: ['"Permanent Marker"', 'cursive'],
-      },
+        playfair: ['Playfair Display', 'serif'],
+      }
     },
   },
   plugins: [],

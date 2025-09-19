@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import frontImage from '../assets/front.jpg';
 import cycleImage from '../assets/cycle.png';
+import video from '/public/assets/bg.mp4'; 
 
 const Front = () => {
   useEffect(() => {
@@ -13,40 +13,43 @@ const Front = () => {
   }, []);
 
   return (
-    <div className="relative">
-      {/* Background with gradient overlay */}
-      <div
-        className="flex flex-col md:flex-row justify-between items-center bg-center bg-cover min-h-screen px-6 md:px-16 py-10 gap-10 relative"
-        style={{ backgroundImage: `url(${frontImage})` }}
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Video Background */}
+      <video
+        autoPlay
+        muted
+        loop
+        className="absolute top-0 left-0 w-full h-full object-cover"
       >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black bg-opacity-20 z-0"></div>
+        <source src={video} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
 
-        {/* Text Section */}
-        <div
-          className="w-full md:w-1/2 flex flex-col justify-center items-center md:items-start text-center md:text-left z-10 backdrop-blur-sm bg-white/10 rounded-xl p-6 shadow-xl"
-          data-aos="fade-right"
-        >
-          <p className="font-bold text-5xl sm:text-6xl md:text-6xl lg:text-7xl text-amber-400 leading-tight  drop-shadow-[0_0_20px_#f59e0b]">
-            "Pedal with Passion."
-          </p>
-          <p className="text-lg sm:text-xl md:text-2xl font-semibold text-white mt-4 md:mt-6 max-w-lg drop-shadow-md">
-            A huge collection of second hand cycles that feel brand new.
-          </p>
-        </div>
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black bg-opacity-40"></div>
 
-        {/* Image Section */}
-        <div
-          className="w-full md:w-1/2 flex justify-center items-center z-10"
-          data-aos="fade-left"
-        >
-          <img
-            src={cycleImage}
-            alt="Cycle"
-            className="h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] w-auto animate-float"
-          />
-        </div>
-      </div>
+      {/* Content */}
+      <div className="flex justify-center items-center min-h-screen px-4 sm:px-6">
+  <div
+    className="w-full max-w-4xl flex flex-col justify-center items-center text-center 
+               backdrop-blur-sm bg-white/10 rounded-xl p-6 sm:p-8 md:p-12 shadow-xl"
+    data-aos="fade-up"
+  >
+    <p className="font-playfair font-extrabold italic text-4xl sm:text-5xl md:text-6xl lg:text-7xl 
+                  bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 
+                  text-transparent bg-clip-text leading-tight text-center">
+      Pedal with Passion.
+    </p>
+
+    <p className="text-lg sm:text-xl md:text-2xl font-semibold text-gray-200 mt-4 md:mt-6 
+                  max-w-full sm:max-w-lg mx-auto drop-shadow-lg transition-transform transform 
+                  hover:scale-105 hover:text-white duration-300 text-center">
+      A huge collection of second-hand cycles that feel brand new.
+    </p>
+  </div>
+</div>
+
+
 
       {/* Floating animation keyframes */}
       <style>{`
